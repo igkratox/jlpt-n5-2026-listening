@@ -1075,6 +1075,12 @@ const EXAM_DATA = {
   ]
 };
 
+const $ = id => document.getElementById(id);
+const fmtTime = s => {
+  s = Math.max(0, Math.floor(s || 0));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+};
+
 // Standard normal CDF approximation
 function normCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
