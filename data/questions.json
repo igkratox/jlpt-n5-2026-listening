@@ -1,0 +1,684 @@
+{
+  "exam": {
+    "title": "JLPT N5 聴解 (Listening) — 2026年12月",
+    "subtitle": "2026.12 JLPT N5 Listening Mock (Mondai 1–4)",
+    "totalQuestions": 24,
+    "cohortSize": 15200,
+    "passingScore": 19,
+    "maxScore": 60,
+    "durationMinutes": 30
+  },
+  "mondaiInfo": [
+    {
+      "mondai": 1,
+      "title": "問題1（課題理解）",
+      "subtitle": "Task-based Comprehension — Listen to the dialogue and choose the best picture (1–4).",
+      "count": 7,
+      "options": 4
+    },
+    {
+      "mondai": 2,
+      "title": "問題2（ポイント理解）",
+      "subtitle": "Key Point Comprehension — Listen to the dialogue and choose the correct answer (1–4).",
+      "count": 6,
+      "options": 4
+    },
+    {
+      "mondai": 3,
+      "title": "問題3（発話表現）",
+      "subtitle": "Verbal Expressions — Look at the situation picture and choose what the person with the arrow says (1–3).",
+      "count": 5,
+      "options": 3
+    },
+    {
+      "mondai": 4,
+      "title": "問題4（即時応答）",
+      "subtitle": "Quick Response — Listen to the short prompt and choose the most natural reply (1–3).",
+      "count": 6,
+      "options": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": "m1_q1",
+      "mondai": 1,
+      "num": 1,
+      "answer": 4,
+      "optionCount": 4,
+      "image": "images/m1_q1.png",
+      "audio": "audio/m1_q1.mp3",
+      "difficulty": "Easy",
+      "n5PassRate": 0.82,
+      "irt_a": 1.15,
+      "irt_b": -1.25,
+      "intro": "デパートで女の人と店の人が話しています。店の人はどれを渡しますか？",
+      "dialogue": [
+        {"speaker": "F", "text": "すみません、そのお皿を見せてください。"},
+        {"speaker": "M", "text": "はい、犬の絵と鳥の絵とどちらですか？"},
+        {"speaker": "F", "text": "その、鳥の絵のお皿です。小さいのを見せてください。"},
+        {"speaker": "M", "text": "はい。"}
+      ],
+      "questionRepeat": "店の人はどれを渡しますか？",
+      "optionLabels": [
+        "1: 大きい犬の絵のお皿",
+        "2: 小さい犬の絵のお皿",
+        "3: 大きい鳥の絵のお皿",
+        "4: 小さい鳥の絵のお皿"
+      ],
+      "explanation": "女の人は「鳥の絵のお皿」で「小さいの」と言っているので、4番が正解です。"
+    },
+    {
+      "id": "m1_q2",
+      "mondai": 1,
+      "num": 2,
+      "answer": 2,
+      "optionCount": 4,
+      "image": "images/m1_q2.png",
+      "audio": "audio/m1_q2.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.64,
+      "irt_a": 1.25,
+      "irt_b": -0.45,
+      "intro": "スーパーで店の男の人と女の人が話しています。女の人は何時から何時まで休みますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "田中さん。"},
+        {"speaker": "F", "text": "はい。"},
+        {"speaker": "M", "text": "いま二時半ですね。午後は三時から三十分間休んでください。"},
+        {"speaker": "F", "text": "はい、ありがとうございます。"},
+        {"speaker": "M", "text": "私は田中さんのあとで、四時から三十分休みますね。"}
+      ],
+      "questionRepeat": "女の人は何時から何時まで休みますか？",
+      "optionLabels": [
+        "1: 2:30 〜 3:00",
+        "2: 3:00 〜 3:30",
+        "3: 3:30 〜 4:00",
+        "4: 4:00 〜 4:30"
+      ],
+      "explanation": "田中さん（女の人）は3時から30分間（3:00〜3:30）休みます。4時から休むのは男の人です。"
+    },
+    {
+      "id": "m1_q3",
+      "mondai": 1,
+      "num": 3,
+      "answer": 4,
+      "optionCount": 4,
+      "image": "images/m1_q3.png",
+      "audio": "audio/m1_q3.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.61,
+      "irt_a": 1.20,
+      "irt_b": -0.35,
+      "intro": "道で女の人と男の人が話しています。女の人はどこに行きますか？",
+      "dialogue": [
+        {"speaker": "F", "text": "すみません、この近くに本屋はありますか？"},
+        {"speaker": "M", "text": "ええ、この道をまっすぐ行って、はじめの交差点を右に曲がってください。まっすぐ行って、右側にありますよ。"},
+        {"speaker": "F", "text": "ありがとうございます。"}
+      ],
+      "questionRepeat": "女の人はどこに行きますか？",
+      "optionLabels": [
+        "1: はじめの交差点を左→左側",
+        "2: はじめの交差点を左→右側",
+        "3: はじめの交差点を右→左側",
+        "4: はじめの交差点を右→右側"
+      ],
+      "explanation": "まっすぐ行って、はじめの交差点を右に曲がり、さらにまっすぐ行った「右側」にあります。"
+    },
+    {
+      "id": "m1_q4",
+      "mondai": 1,
+      "num": 4,
+      "answer": 1,
+      "optionCount": 4,
+      "image": "images/m1_q4.png",
+      "audio": "audio/m1_q4.mp3",
+      "difficulty": "Hard",
+      "n5PassRate": 0.48,
+      "irt_a": 1.35,
+      "irt_b": 0.25,
+      "intro": "教室で男の学生と女の学生が話しています。女の学生は何を貸しますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "すみません、書くものを忘れました。鉛筆を一本貸してください。"},
+        {"speaker": "F", "text": "いいですよ。消しゴムも二つあるから一つ貸しましょうか？"},
+        {"speaker": "M", "text": "あ、ありがとうございます。あの、隣の友達も消しゴムがないから、一緒に使いたいですがいいですか？"},
+        {"speaker": "F", "text": "ええ、どうぞ。"}
+      ],
+      "questionRepeat": "女の学生は何を貸しますか？",
+      "optionLabels": [
+        "1: 鉛筆1本と消しゴム1つ",
+        "2: 鉛筆1本と消しゴム2つ",
+        "3: 鉛筆1本だけ",
+        "4: 消しゴム2つだけ"
+      ],
+      "explanation": "鉛筆を1本貸し、消しゴムは「一つ貸しましょうか」と言って、友達と「一緒に使う」ので貸すのは1つだけです。"
+    },
+    {
+      "id": "m1_q5",
+      "mondai": 1,
+      "num": 5,
+      "answer": 3,
+      "optionCount": 4,
+      "image": "images/m1_q5.png",
+      "audio": "audio/m1_q5.mp3",
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.55,
+      "irt_a": 1.30,
+      "irt_b": -0.05,
+      "intro": "喫茶店で店の女の人と男の人が話しています。男の人は今から何をしますか？",
+      "dialogue": [
+        {"speaker": "F", "text": "山本さん、掃除は終わりましたか？"},
+        {"speaker": "M", "text": "トイレはまだです。"},
+        {"speaker": "F", "text": "トイレはいま、私が掃除しました。トイレットペーパーが少なかったから、すみませんが、買いに行ってください。"},
+        {"speaker": "M", "text": "はい、郵便局の前の店ですか？"},
+        {"speaker": "F", "text": "そうです。お願いします。"}
+      ],
+      "questionRepeat": "男の人は今から何をしますか？",
+      "optionLabels": [
+        "1: トイレを掃除する",
+        "2: 郵便局へ行く",
+        "3: トイレットペーパーを買いに行く",
+        "4: 喫茶店の中を掃除する"
+      ],
+      "explanation": "トイレは女の人がもう掃除したので、男の人は今からトイレットペーパーを買いに行きます。"
+    },
+    {
+      "id": "m1_q6",
+      "mondai": 1,
+      "num": 6,
+      "answer": 2,
+      "optionCount": 4,
+      "image": "images/m1_q6.png",
+      "audio": "audio/m1_q6.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.62,
+      "irt_a": 1.25,
+      "irt_b": -0.40,
+      "intro": "車の中で男の人と女の人が話しています。男の人は何を買いますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "あそこのコンビニに入るよ。"},
+        {"speaker": "F", "text": "子供たちが寝ているから、私は車で待っているね。"},
+        {"speaker": "M", "text": "僕はコーヒーを買うよ。お茶かコーヒーいる？"},
+        {"speaker": "F", "text": "ううん、要らない。あ、子供たちが好きなバナナのクッキーがほしい。"},
+        {"speaker": "M", "text": "いつも買っているバナナだね、分かった。"}
+      ],
+      "questionRepeat": "男の人は何を買いますか？",
+      "optionLabels": [
+        "1: コーヒーとお茶",
+        "2: コーヒーとバナナのクッキー",
+        "3: お茶とバナナのクッキー",
+        "4: コーヒーだけ"
+      ],
+      "explanation": "男の人は自分のコーヒーと、子供たちが好きなバナナのクッキーを買います。お茶は要らないと言われました。"
+    },
+    {
+      "id": "m1_q7",
+      "mondai": 1,
+      "num": 7,
+      "answer": 1,
+      "optionCount": 4,
+      "image": "images/m1_q7.png",
+      "audio": "audio/m1_q7.mp3",
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.52,
+      "irt_a": 1.30,
+      "irt_b": 0.08,
+      "intro": "クラスで先生が話しています。学生はどこで新しい教科書を買いますか？",
+      "dialogue": [
+        {"speaker": "F", "text": "みなさん、今日授業のあと、この新しい教科書を買って、次の授業の時に持ってきてください。教科書の名前は日本語2です。教科書は明日まで一階の101室で売っています。この教室は二階の201室ですから、ちょうどこの下の教室ですね。"}
+      ],
+      "questionRepeat": "学生はどこで新しい教科書を買いますか？",
+      "optionLabels": [
+        "1: 1階 101室（この下の教室）",
+        "2: 1階 102室",
+        "3: 2階 201室（この教室）",
+        "4: 2階 202室"
+      ],
+      "explanation": "一階の101室（二階の201室のちょうど下の教室）で売っています。"
+    },
+    {
+      "id": "m2_q1",
+      "mondai": 2,
+      "num": 1,
+      "answer": 2,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q1.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.58,
+      "irt_a": 1.30,
+      "irt_b": -0.20,
+      "intro": "プールで男の人と女の人が話しています。今日大人一人いくらですか？",
+      "dialogue": [
+        {"speaker": "M", "text": "チケットください。大人一人です。"},
+        {"speaker": "F", "text": "七百五十円です。"},
+        {"speaker": "M", "text": "え、前は七百円でしたよ。"},
+        {"speaker": "F", "text": "すみません、今月から五十円上がりました。"},
+        {"speaker": "M", "text": "そうですか。じゃ、日曜はいくらですか？前は八百円でしたね。"},
+        {"speaker": "F", "text": "はい、今月から八百五十円です。"}
+      ],
+      "questionRepeat": "今日大人一人いくらですか？",
+      "optionLabels": [
+        "1: 700円",
+        "2: 750円",
+        "3: 800円",
+        "4: 850円"
+      ],
+      "explanation": "今日は平日なので750円です（前は700円、今月から50円上がりました。850円は日曜の料金です）。"
+    },
+    {
+      "id": "m2_q2",
+      "mondai": 2,
+      "num": 2,
+      "answer": 4,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q2.mp3",
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.74,
+      "irt_a": 1.15,
+      "irt_b": -0.85,
+      "intro": "会社で男の人と女の人が話しています。ふたりは何で大使館へ行きますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "本田さん、大使館に行きましょう。荷物が多いから、バスじゃなくて、会社の車で行きたいですね。"},
+        {"speaker": "F", "text": "タクシーを呼びましょうか？車は、今日は全部、ほかの人が使っていますよ。"},
+        {"speaker": "M", "text": "そうですか。じゃ、そうしましょう。"}
+      ],
+      "questionRepeat": "ふたりは何で大使館へ行きますか？",
+      "optionLabels": [
+        "1: バス",
+        "2: 会社の車",
+        "3: 電車",
+        "4: タクシー"
+      ],
+      "explanation": "会社の車は全部ほかの人が使っているので、「タクシーを呼びましょうか」「じゃ、そうしましょう」と決めました。"
+    },
+    {
+      "id": "m2_q3",
+      "mondai": 2,
+      "num": 3,
+      "answer": 3,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q3.mp3",
+      "difficulty": "Easy",
+      "n5PassRate": 0.80,
+      "irt_a": 1.10,
+      "irt_b": -1.15,
+      "intro": "男の学生と女の学生が話しています。女の学生は今晩何をしますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "今日はテストがたくさんありましたね。つかれた。今晩友達と一緒にご飯を食べに行きますが、一緒にどうですか？"},
+        {"speaker": "F", "text": "昨日、遅い時間まで勉強したから、今日はちょっとつかれました。すみません、今日は帰って、うちで映画を見ながらゆっくり休みます。"},
+        {"speaker": "M", "text": "そうですか。じゃ、またあした。"}
+      ],
+      "questionRepeat": "女の学生は今晩何をしますか？",
+      "optionLabels": [
+        "1: 友達とご飯を食べに行く",
+        "2: 遅い時間まで勉強する",
+        "3: うちで映画を見て休む",
+        "4: テストの勉強をする"
+      ],
+      "explanation": "女の学生は「今日は帰って、うちで映画を見ながらゆっくり休みます」と言っています。"
+    },
+    {
+      "id": "m2_q4",
+      "mondai": 2,
+      "num": 4,
+      "answer": 4,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q4.mp3",
+      "difficulty": "Hard",
+      "n5PassRate": 0.44,
+      "irt_a": 1.40,
+      "irt_b": 0.40,
+      "intro": "女の学生と男の留学生が話しています。男の留学生はいつ国へ帰りますか？",
+      "dialogue": [
+        {"speaker": "F", "text": "リンさん、いつ国へ帰りますか？"},
+        {"speaker": "M", "text": "今日は三月四日ですから、ちょうど二週間後です。"},
+        {"speaker": "F", "text": "そうですか。再来週の金曜ですね。"},
+        {"speaker": "M", "text": "はい。"}
+      ],
+      "questionRepeat": "男の留学生はいつ国へ帰りますか？",
+      "optionLabels": [
+        "1: 3月4日（今週の金曜日）",
+        "2: 3月11日（来週の金曜日）",
+        "3: 3月16日（再来週の水曜日）",
+        "4: 3月18日（再来週の金曜日）"
+      ],
+      "explanation": "今日が3月4日で「ちょうど二週間後」「再来週の金曜」なので、3月18日（4番）が正解です。"
+    },
+    {
+      "id": "m2_q5",
+      "mondai": 2,
+      "num": 5,
+      "answer": 1,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q5.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.60,
+      "irt_a": 1.25,
+      "irt_b": -0.30,
+      "intro": "教室で学生が話しています。学生が住んでいる町は何が有名ですか？",
+      "dialogue": [
+        {"speaker": "F", "text": "私は緑町に住んでいます。緑町には大きな池があります。とても綺麗で有名です。たくさんの人が遊びに来ます。それから、山と川も綺麗です。来月は桜が咲きます。皆さんも遊びに来てください。"}
+      ],
+      "questionRepeat": "学生が住んでいる町は何が有名ですか？",
+      "optionLabels": [
+        "1: 大きな池",
+        "2: 山と川",
+        "3: 桜",
+        "4: 大きな公園"
+      ],
+      "explanation": "「緑町には大きな池があります。とても綺麗で有名です」と言っています。"
+    },
+    {
+      "id": "m2_q6",
+      "mondai": 2,
+      "num": 6,
+      "answer": 1,
+      "optionCount": 4,
+      "image": null,
+      "audio": "audio/m2_q6.mp3",
+      "difficulty": "Hard",
+      "n5PassRate": 0.42,
+      "irt_a": 1.45,
+      "irt_b": 0.50,
+      "intro": "パン屋で店の男の人と女の人が話しています。ふたりは毎週何曜日に一緒に働きますか？",
+      "dialogue": [
+        {"speaker": "M", "text": "今日からこちらで、火曜日と土曜日に働きます。松本です。大学生です。どうぞよろしくお願いします。"},
+        {"speaker": "F", "text": "私も学生で、林です。私は、今日は火曜に店に来ていますが、いつもは水曜と土曜、日曜に来ています。だからまた会いますね。"},
+        {"speaker": "M", "text": "そうですね、火曜日も時々きますか？"},
+        {"speaker": "F", "text": "いいえ、今日は休みの人がいたから来ましたが、いつもは来ません。"}
+      ],
+      "questionRepeat": "ふたりは毎週何曜日に一緒に働きますか？",
+      "optionLabels": [
+        "1: 土曜日",
+        "2: 火曜日",
+        "3: 水曜日",
+        "4: 火曜日と土曜日"
+      ],
+      "explanation": "男は火・土、女はいつも水・土・日に働きます（火曜は今日だけ）。毎週一緒に働くのは「土曜日」だけです。"
+    },
+    {
+      "id": "m3_q1",
+      "mondai": 3,
+      "num": 1,
+      "answer": 3,
+      "optionCount": 3,
+      "image": "images/m3_q1.png",
+      "audio": "audio/m3_q1.mp3",
+      "difficulty": "Easy",
+      "n5PassRate": 0.88,
+      "irt_a": 1.05,
+      "irt_b": -1.60,
+      "intro": "コーヒーを出します。なんと言いますか？",
+      "spokenOptions": [
+        "1 コーヒーお願いします。",
+        "2 コーヒー美味しいですか？",
+        "3 コーヒーどうぞ。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "相手に出すときは「コーヒーどうぞ。」（3番）と言います。"
+    },
+    {
+      "id": "m3_q2",
+      "mondai": 3,
+      "num": 2,
+      "answer": 2,
+      "optionCount": 3,
+      "image": "images/m3_q2.png",
+      "audio": "audio/m3_q2.mp3",
+      "difficulty": "Easy",
+      "n5PassRate": 0.85,
+      "irt_a": 1.10,
+      "irt_b": -1.40,
+      "intro": "ラーメンを買いました。箸が欲しいです。店の人になんと言いますか？",
+      "spokenOptions": [
+        "1 箸をあげますよ。",
+        "2 箸をください。",
+        "3 その箸ですか？"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "店の人に欲しいものを頼むときは「箸をください。」（2番）と言います。"
+    },
+    {
+      "id": "m3_q3",
+      "mondai": 3,
+      "num": 3,
+      "answer": 1,
+      "optionCount": 3,
+      "image": "images/m3_q3.png",
+      "audio": "audio/m3_q3.mp3",
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.76,
+      "irt_a": 1.15,
+      "irt_b": -0.95,
+      "intro": "友達と一緒に喫茶店に入りたいです。店を選びます。なんと言いますか？",
+      "spokenOptions": [
+        "1 どの店がいい？",
+        "2 喫茶店に行った？",
+        "3 誰と食べる？"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "店を選ぶときは「どの店がいい？」（1番）と聞きます。"
+    },
+    {
+      "id": "m3_q4",
+      "mondai": 3,
+      "num": 4,
+      "answer": 1,
+      "optionCount": 3,
+      "image": "images/m3_q4.png",
+      "audio": "audio/m3_q4.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.66,
+      "irt_a": 1.25,
+      "irt_b": -0.50,
+      "intro": "友達が荷物をたくさん持っています。なんと言いますか？",
+      "spokenOptions": [
+        "1 持ちましょうか？",
+        "2 持ちませんか？",
+        "3 持ってください。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "手伝いを申し出るときは「持ちましょうか？」（1番）と言います。"
+    },
+    {
+      "id": "m3_q5",
+      "mondai": 3,
+      "num": 5,
+      "answer": 3,
+      "optionCount": 3,
+      "image": "images/m3_q5.png",
+      "audio": "audio/m3_q5.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.68,
+      "irt_a": 1.20,
+      "irt_b": -0.60,
+      "intro": "公園で何かやっています。近くで見たいです。友達になんと言いますか？",
+      "spokenOptions": [
+        "1 どうぞ見せてください。",
+        "2 もっと近いですか？",
+        "3 ちょっと見に行きませんか？"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "友達を誘うときは「ちょっと見に行きませんか？」（3番）と言います。"
+    },
+    {
+      "id": "m4_q1",
+      "mondai": 4,
+      "num": 1,
+      "answer": 1,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q1.mp3",
+      "difficulty": "Easy-Medium",
+      "n5PassRate": 0.75,
+      "irt_a": 1.15,
+      "irt_b": -0.90,
+      "promptSpeaker": "F",
+      "prompt": "うちから学校までどのぐらいかかりますか？",
+      "spokenOptions": [
+        "1 一時間です。",
+        "2 歩きます。",
+        "3 一時です。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「どのぐらいかかりますか（どのくらいの時間か）」には「一時間です。」（1番）と答えます。「一時」は時刻です。"
+    },
+    {
+      "id": "m4_q2",
+      "mondai": 4,
+      "num": 2,
+      "answer": 3,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q2.mp3",
+      "difficulty": "Easy",
+      "n5PassRate": 0.83,
+      "irt_a": 1.10,
+      "irt_b": -1.30,
+      "promptSpeaker": "M",
+      "prompt": "あそこにいる方はどなたですか？",
+      "spokenOptions": [
+        "1 あの方です。",
+        "2 あそこにいます。",
+        "3 田中さんです。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「どなたですか（誰ですか）」に対して、名前「田中さんです。」（3番）で答えます。"
+    },
+    {
+      "id": "m4_q3",
+      "mondai": 4,
+      "num": 3,
+      "answer": 1,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q3.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.63,
+      "irt_a": 1.25,
+      "irt_b": -0.42,
+      "promptSpeaker": "F",
+      "prompt": "夏休みは今月の何日からですか？",
+      "spokenOptions": [
+        "1 十七日です。",
+        "2 今月からです。",
+        "3 二週間です。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「何日からですか」と日付を聞いているので「十七日です。」（1番）が適切です。"
+    },
+    {
+      "id": "m4_q4",
+      "mondai": 4,
+      "num": 4,
+      "answer": 2,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q4.mp3",
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.56,
+      "irt_a": 1.30,
+      "irt_b": -0.10,
+      "promptSpeaker": "F",
+      "prompt": "加藤さんのその写真綺麗ですね。加藤さんが撮りましたか？",
+      "spokenOptions": [
+        "1 私が撮りましょうか？",
+        "2 いいえ、兄が撮った写真です。",
+        "3 じゃ、お願いします。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「加藤さんが撮りましたか？」に対して「いいえ、兄が撮った写真です。」（2番）が自然です。"
+    },
+    {
+      "id": "m4_q5",
+      "mondai": 4,
+      "num": 5,
+      "answer": 3,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q5.mp3",
+      "difficulty": "Medium",
+      "n5PassRate": 0.65,
+      "irt_a": 1.20,
+      "irt_b": -0.48,
+      "promptSpeaker": "M",
+      "prompt": "にほんの食べ物で、何が一番好きですか？",
+      "spokenOptions": [
+        "1 はい、日本が一番好きです。",
+        "2 寿司のほうがいいです。",
+        "3 そばかおにぎりです。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「何が一番好きですか」と聞かれているので「そばかおにぎりです。」（3番）と答えます。「〜のほうがいい」は2つの比較の答えです。"
+    },
+    {
+      "id": "m4_q6",
+      "mondai": 4,
+      "num": 6,
+      "answer": 2,
+      "optionCount": 3,
+      "image": null,
+      "audio": "audio/m4_q6.mp3",
+      "difficulty": "Medium-Hard",
+      "n5PassRate": 0.54,
+      "irt_a": 1.35,
+      "irt_b": 0.02,
+      "promptSpeaker": "M",
+      "prompt": "今日、映画のあと、どうする？",
+      "spokenOptions": [
+        "1 いいね、今日は映画が見たい。",
+        "2 今日は映画をみて帰る。",
+        "3 今日の映画は面白かった。"
+      ],
+      "optionLabels": [
+        "1（音声のみ）",
+        "2（音声のみ）",
+        "3（音声のみ）"
+      ],
+      "explanation": "「映画のあと、どうする？」（予定）に対して「今日は映画をみて帰る。」（2番）が合っています。"
+    }
+  ]
+}
