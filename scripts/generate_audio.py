@@ -19,15 +19,15 @@ TMP_DIR = ROOT / ".tmp_audio"
 VOICES = {
     "N":           {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "-2Hz"},
     "announcer_f": {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "-2Hz"},
-    "announcer_m": {"voice": "ja-JP-KeitaNeural",  "rate": "-11%", "pitch": "-2Hz"},
+    "announcer_m": {"voice": "ja-JP-KeitaNeural",  "rate": "-4%",  "pitch": "+0Hz"},
     "young_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-13%", "pitch": "+6Hz"},
     "staff_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "+0Hz"},
     "calm_f":      {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "-6Hz"},
-    "young_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-9%",  "pitch": "+1Hz"},
-    "staff_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-11%", "pitch": "+0Hz"},
-    "manager_m":   {"voice": "ja-JP-KeitaNeural",  "rate": "-12%", "pitch": "-3Hz"},
+    "young_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-1%",  "pitch": "+4Hz"},
+    "staff_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-2%",  "pitch": "+2Hz"},
+    "manager_m":   {"voice": "ja-JP-KeitaNeural",  "rate": "-4%",  "pitch": "+0Hz"},
     "F":           {"voice": "ja-JP-NanamiNeural", "rate": "-14%", "pitch": "+0Hz"},
-    "M":           {"voice": "ja-JP-KeitaNeural",  "rate": "-10%", "pitch": "+0Hz"},
+    "M":           {"voice": "ja-JP-KeitaNeural",  "rate": "-2%",  "pitch": "+2Hz"},
 }
 
 OPT_NUM_JP = {
@@ -212,7 +212,6 @@ async def build_question(q: dict, silences: dict[str, Path], chime: Path, sem: a
     run_ffmpeg([
         "-f", "concat", "-safe", "0",
         "-i", str(concat_list),
-        "-af", "highpass=f=85,lowpass=f=7200",
         "-c:a", "libmp3lame", "-b:a", "64k", "-ar", "24000", "-ac", "1",
         str(out_mp3),
     ])
