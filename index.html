@@ -281,6 +281,8 @@ input, select {
     </div>
   </div>
 
+  <div id="combinedBanner" class="card hide" style="border-color:var(--ok);background:var(--ok-soft);color:#14532d;font-size:14px;font-weight:700"></div>
+
   <div class="card">
     <div class="grid2" style="margin-bottom:14px">
       <div>
@@ -314,6 +316,7 @@ input, select {
     <button class="btn" id="startBtn" style="width:100%">Start Listening Exam (試験開始)</button>
   </div>
 
+
   <div class="card">
     <h3 style="margin:0 0 8px;font-size:16px">Section Overview (問題構成)</h3>
     <div id="mondaiSummary" style="font-size:13px;color:var(--mu)"></div>
@@ -334,7 +337,8 @@ input, select {
   </div>
 
   <div class="wrap">
-    <div class="card">
+
+  <div class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:8px">
         <span class="tag" id="qMondaiTag">問題1</span>
         <span class="tag" id="qModeTag">Real Mode</span>
@@ -363,7 +367,8 @@ input, select {
       </div>
     </div>
 
-    <div class="card">
+
+  <div class="card">
       <div style="font-size:13px;font-weight:700;margin-bottom:8px">Question Palette (問題一覧)</div>
       <div class="palette" id="paletteWrap"></div>
     </div>
@@ -372,6 +377,7 @@ input, select {
 
 <!-- RESULT SCREEN -->
 <div id="resultView" class="hide wrap">
+  <div id="combinedResultCard" class="card cert-box hide" style="margin-bottom:14px;border-color:var(--ok)"></div>
   <div class="card cert-box">
     <div class="tag" style="margin-bottom:8px">JLPT N5 聴解 (2026.12) · IRT Calibrated Report</div>
     <h2 id="resTitle" style="margin:4px 0">Score Certificate</h2>
@@ -404,10 +410,12 @@ input, select {
     </div>
   </div>
 
+
   <div class="card">
     <h3 style="margin:0 0 10px;font-size:16px">Mondai Breakdown (問題別成績)</h3>
     <div id="mondaiBreakdown" class="grid2"></div>
   </div>
+
 
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
@@ -1438,7 +1446,27 @@ let state = {
 
 const player = $('player');
 
+let COMBINED_VG = null;
+function loadCombinedHash() {
+  try {
+    const m = (location.hash || '').match(/combined=([^&]+)/);
+    if (!m) return;
+    const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(m[1]))));
+    const parsed = JSON.parse(jsonStr);
+    if (parsed && typeof parsed.vgScaled === 'number') {
+      COMBINED_VG = parsed;
+    }
+  } catch (e) {}
+}
+
 function initStart() {
+  loadCombinedHash();
+  if (COMBINED_VG) {
+    $('stuName').value = COMBINED_VG.name || '';
+    $('combinedBanner').classList.remove('hide');
+    $('combinedBanner').textContent =
+      `✓ Combined Mode: Part 1 (${COMBINED_VG.p1Raw}/${COMBINED_VG.p1Total}) + Part 2 (${COMBINED_VG.p2Raw}/${COMBINED_VG.p2Total}) = ${COMBINED_VG.vgScaled}/120 saved! এখন Listening (24 Qs) শেষ করলে ১৮০ নম্বরে ফুল JLPT N5 রেজাল্ট পাবেন।`;
+  }
   $('mondaiSummary').innerHTML = EXAM_DATA.mondaiInfo.map(m =>
     `<div style="margin-bottom:6px"><strong>${m.title}</strong> (${m.count} Qs, ${m.options} options) — ${m.subtitle}</div>`
   ).join('');
@@ -1704,6 +1732,36 @@ function submitExam() {
       <div class="stat-lbl">${m.title}</div>
     </div>`;
   }).join('');
+
+  // Combined 180-mark JLPT N5 card if coming from Part 1+2 repo
+  if (COMBINED_VG) {
+    const totScaled = COMBINED_VG.vgScaled + res.scaled;
+    const totRaw = COMBINED_VG.p1Raw + COMBINED_VG.p2Raw + res.raw;
+    const totQs = COMBINED_VG.p1Total + COMBINED_VG.p2Total + EXAM_DATA.questions.length;
+    const overallPass = COMBINED_VG.vgScaled >= 38 && res.scaled >= 19 && totScaled >= 80;
+    const combTheta = 0.67 * (COMBINED_VG.vgTheta || 0) + 0.33 * res.theta;
+    const combPct = Math.max(0.1, Math.min(99.9, normCdf(combTheta) * 100));
+    const combRank = Math.max(1, Math.min(15200, Math.round((1 - combPct / 100) * 15200)));
+    $('combinedResultCard').classList.remove('hide');
+    $('combinedResultCard').innerHTML = `
+      <div class="tag ${overallPass ? 'ok' : 'bad'}" style="margin-bottom:8px">JLPT N5 FULL COMBINED RESULT (180 MARKS)</div>
+      <h2 style="margin:4px 0">${overallPass ? '🎉 合格 PASSED' : '不合格 NOT PASSED'} — ${totScaled} / 180</h2>
+      <div style="font-size:14px;color:var(--mu);margin-bottom:12px">Examinee: <strong>${state.name}</strong> · Pass Rule: Total ≥ 80/180, Part 1+2 ≥ 38/120, Listening ≥ 19/60</div>
+      <div class="grid2" style="margin-bottom:10px">
+        <div class="stat-box"><div class="stat-val">${totRaw} / ${totQs}</div><div class="stat-lbl">Total Correct (67 Qs)</div></div>
+        <div class="stat-box"><div class="stat-val">${COMBINED_VG.p1Raw} / ${COMBINED_VG.p1Total}</div><div class="stat-lbl">Part 1 (文字・語彙)</div></div>
+        <div class="stat-box"><div class="stat-val">${COMBINED_VG.p2Raw} / ${COMBINED_VG.p2Total}</div><div class="stat-lbl">Part 2 (文法・読解)</div></div>
+        <div class="stat-box"><div class="stat-val">${res.raw} / 24</div><div class="stat-lbl">Listening (聴解)</div></div>
+      </div>
+      <div class="grid2">
+        <div class="stat-box"><div class="stat-val" style="font-size:19px">${COMBINED_VG.vgScaled} / 120</div><div class="stat-lbl">Part 1+2 Scaled</div></div>
+        <div class="stat-box"><div class="stat-val" style="font-size:19px">${res.scaled} / 60</div><div class="stat-lbl">Listening Scaled</div></div>
+        <div class="stat-box"><div class="stat-val" style="font-size:19px">#${combRank.toLocaleString()}</div><div class="stat-lbl">Est. Rank / 15,200 (Top ${(100 - combPct).toFixed(1)}%)</div></div>
+      </div>
+    `;
+  } else {
+    $('combinedResultCard').classList.add('hide');
+  }
 
   // Review list
   reviewFilter = 'all';
