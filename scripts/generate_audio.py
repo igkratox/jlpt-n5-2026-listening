@@ -15,10 +15,47 @@ DATA_FILE = ROOT / "data" / "questions.json"
 AUDIO_DIR = ROOT / "audio"
 TMP_DIR = ROOT / ".tmp_audio"
 
+# 8 distinct voice personas matching jft-mock-cbt for natural, N5 learner-friendly Listening pace
 VOICES = {
-    "N": {"voice": "ja-JP-NanamiNeural", "rate": "-6%", "pitch": "-2Hz"},
-    "F": {"voice": "ja-JP-NanamiNeural", "rate": "-2%", "pitch": "+4Hz"},
-    "M": {"voice": "ja-JP-KeitaNeural", "rate": "-2%", "pitch": "+0Hz"},
+    "N":           {"voice": "ja-JP-NanamiNeural", "rate": "-18%", "pitch": "-2Hz"},
+    "announcer_f": {"voice": "ja-JP-NanamiNeural", "rate": "-18%", "pitch": "-2Hz"},
+    "announcer_m": {"voice": "ja-JP-KeitaNeural",  "rate": "-18%", "pitch": "-4Hz"},
+    "young_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-14%", "pitch": "+8Hz"},
+    "staff_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "+0Hz"},
+    "calm_f":      {"voice": "ja-JP-NanamiNeural", "rate": "-17%", "pitch": "-10Hz"},
+    "young_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-14%", "pitch": "+8Hz"},
+    "staff_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-16%", "pitch": "+0Hz"},
+    "manager_m":   {"voice": "ja-JP-KeitaNeural",  "rate": "-17%", "pitch": "-12Hz"},
+    "F":           {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "+0Hz"},
+    "M":           {"voice": "ja-JP-KeitaNeural",  "rate": "-15%", "pitch": "+0Hz"},
+}
+
+# Context-aware persona mapping per question so each character sounds distinct and natural
+Q_PERSONAS = {
+    "m1_q1": {"F": "calm_f",  "M": "staff_m"},
+    "m1_q2": {"F": "staff_f", "M": "manager_m"},
+    "m1_q3": {"F": "young_f", "M": "staff_m"},
+    "m1_q4": {"F": "young_f", "M": "young_m"},
+    "m1_q5": {"F": "calm_f",  "M": "staff_m"},
+    "m1_q6": {"F": "calm_f",  "M": "manager_m"},
+    "m1_q7": {"F": "calm_f",  "M": "manager_m"},
+    "m2_q1": {"F": "staff_f", "M": "manager_m"},
+    "m2_q2": {"F": "staff_f", "M": "manager_m"},
+    "m2_q3": {"F": "young_f", "M": "young_m"},
+    "m2_q4": {"F": "young_f", "M": "young_m"},
+    "m2_q5": {"F": "young_f", "M": "young_m"},
+    "m2_q6": {"F": "young_f", "M": "young_m"},
+    "m3_q1": {"opt": "staff_m"},
+    "m3_q2": {"opt": "young_m"},
+    "m3_q3": {"opt": "young_f"},
+    "m3_q4": {"opt": "young_m"},
+    "m3_q5": {"opt": "young_f"},
+    "m4_q1": {"F": "young_f", "M": "staff_m"},
+    "m4_q2": {"F": "staff_f", "M": "young_m"},
+    "m4_q3": {"F": "young_f", "M": "staff_m"},
+    "m4_q4": {"F": "calm_f",  "M": "young_m"},
+    "m4_q5": {"F": "young_f", "M": "staff_m"},
+    "m4_q6": {"F": "young_f", "M": "young_m"},
 }
 
 NUM_JP = {
@@ -114,44 +151,49 @@ async def build_question(q: dict, silences: dict[str, Path], chime: Path, sem: a
         segments.append(wav)
         tasks.append(tts_to_wav(text, role, wav, sem))
 
+    personas = Q_PERSONAS.get(qid, {})
+
     segments.append(chime)
-    segments.append(silences["0.4"])
-    add_tts(NUM_JP[q["num"]], "N")
-    segments.append(silences["0.7"])
+    segments.append(silences["0.5"])
+    add_tts(NUM_JP[q["num"]], "announcer_f")
+    segments.append(silences["1.0"])
 
     mondai = q["mondai"]
     if mondai in (1, 2):
-        add_tts(q["intro"], "N")
-        segments.append(silences["1.0"])
+        add_tts(q["intro"], "announcer_f")
+        segments.append(silences["1.5"])
         for turn in q["dialogue"]:
-            add_tts(turn["text"], turn["speaker"])
-            segments.append(silences["0.45"])
-        segments.append(silences["0.6"])
-        add_tts(q["questionRepeat"], "N")
-        segments.append(silences["2.5"])
+            role = personas.get(turn["speaker"], turn["speaker"])
+            add_tts(turn["text"], role)
+            segments.append(silences["0.65"])
+        segments.append(silences["0.5"])
+        add_tts(q["questionRepeat"], "announcer_f")
+        segments.append(silences["3.0"])
     elif mondai == 3:
-        add_tts(q["intro"], "N")
-        segments.append(silences["0.9"])
+        add_tts(q["intro"], "announcer_f")
+        segments.append(silences["1.4"])
+        opt_role = personas.get("opt", "staff_m")
         for opt in q["spokenOptions"]:
-            # Speak option number cleanly then sentence
             num_part, body = opt.split(" ", 1)
-            add_tts(f"{num_part}。", "M")
-            segments.append(silences["0.35"])
-            add_tts(body, "M")
-            segments.append(silences["0.8"])
-        segments.append(silences["2.0"])
+            add_tts(f"{num_part}。", opt_role)
+            segments.append(silences["0.45"])
+            add_tts(body, opt_role)
+            segments.append(silences["1.0"])
+        segments.append(silences["2.5"])
     elif mondai == 4:
         p_spk = q.get("promptSpeaker", "F")
         r_spk = "M" if p_spk == "F" else "F"
-        add_tts(q["prompt"], p_spk)
-        segments.append(silences["0.85"])
+        p_role = personas.get(p_spk, p_spk)
+        r_role = personas.get(r_spk, r_spk)
+        add_tts(q["prompt"], p_role)
+        segments.append(silences["1.1"])
         for opt in q["spokenOptions"]:
             num_part, body = opt.split(" ", 1)
-            add_tts(f"{num_part}。", r_spk)
-            segments.append(silences["0.35"])
-            add_tts(body, r_spk)
-            segments.append(silences["0.8"])
-        segments.append(silences["2.0"])
+            add_tts(f"{num_part}。", r_role)
+            segments.append(silences["0.45"])
+            add_tts(body, r_role)
+            segments.append(silences["1.0"])
+        segments.append(silences["2.5"])
 
     await asyncio.gather(*tasks)
 
@@ -176,7 +218,7 @@ async def main() -> None:
 
     data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     silences = {}
-    for d in ("0.35", "0.4", "0.45", "0.6", "0.7", "0.8", "0.85", "0.9", "1.0", "2.0", "2.5"):
+    for d in ("0.45", "0.5", "0.65", "1.0", "1.1", "1.4", "1.5", "2.5", "3.0"):
         p = TMP_DIR / f"sil_{d}.wav"
         make_silence(p, float(d))
         silences[d] = p
