@@ -677,8 +677,8 @@ const EXAM_DATA = {
       "questionRepeat": "ふたりは何で大使館へ行きますか？",
       "optionLabels": [
         "1: バス",
-        "2: 会社の車",
-        "3: 電車",
+        "2: かいしゃの 車",
+        "3: でんしゃ",
         "4: タクシー"
       ],
       "explanation": "会社の車は全部ほかの人が使っているので、「タクシーを呼びましょうか」「じゃ、そうしましょう」と決めました。"
@@ -689,7 +689,7 @@ const EXAM_DATA = {
       "num": 3,
       "answer": 3,
       "optionCount": 4,
-      "image": null,
+      "image": "images/m2_q3.png",
       "audio": "audio/m2_q3.mp3",
       "difficulty": "Easy",
       "n5PassRate": 0.80,
@@ -716,7 +716,7 @@ const EXAM_DATA = {
       "num": 4,
       "answer": 4,
       "optionCount": 4,
-      "image": null,
+      "image": "images/m2_q4.png",
       "audio": "audio/m2_q4.mp3",
       "difficulty": "Hard",
       "n5PassRate": 0.44,
@@ -731,10 +731,10 @@ const EXAM_DATA = {
       ],
       "questionRepeat": "男の留学生はいつ国へ帰りますか？",
       "optionLabels": [
-        "1: 3月4日（今週の金曜日）",
-        "2: 3月11日（来週の金曜日）",
-        "3: 3月16日（再来週の水曜日）",
-        "4: 3月18日（再来週の金曜日）"
+        "1: 3月4日（きん）",
+        "2: 3月11日（きん）",
+        "3: 3月16日（すい）",
+        "4: 3月18日（きん）"
       ],
       "explanation": "今日が3月4日で「ちょうど二週間後」「再来週の金曜」なので、3月18日（4番）が正解です。"
     },
@@ -756,10 +756,10 @@ const EXAM_DATA = {
       ],
       "questionRepeat": "学生が住んでいる町は何が有名ですか？",
       "optionLabels": [
-        "1: 大きな池",
-        "2: 山と川",
-        "3: 桜",
-        "4: 大きな公園"
+        "1: 大きい いけ",
+        "2: 山と 川",
+        "3: さくら",
+        "4: 大きい こうえん"
       ],
       "explanation": "「緑町には大きな池があります。とても綺麗で有名です」と言っています。"
     },
@@ -784,10 +784,10 @@ const EXAM_DATA = {
       ],
       "questionRepeat": "ふたりは毎週何曜日に一緒に働きますか？",
       "optionLabels": [
-        "1: 土曜日",
-        "2: 火曜日",
-        "3: 水曜日",
-        "4: 火曜日と土曜日"
+        "1: 土よう日",
+        "2: 火よう日",
+        "3: 水よう日",
+        "4: 火よう日と 土よう日"
       ],
       "explanation": "男は火・土、女はいつも水・土・日に働きます（火曜は今日だけ）。毎週一緒に働くのは「土曜日」だけです。"
     },
@@ -1073,13 +1073,6 @@ const EXAM_DATA = {
       "explanation": "「映画のあと、どうする？」（予定）に対して「今日は映画をみて帰る。」（2番）が合っています。"
     }
   ]
-}
-;
-
-const $ = id => document.getElementById(id);
-const fmtTime = s => {
-  s = Math.max(0, Math.floor(s || 0));
-  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 };
 
 // Standard normal CDF approximation
@@ -1204,7 +1197,7 @@ function renderQuestion() {
   }
 
   // Options
-  const showLabels = q.mondai === 2;
+  const showLabels = q.mondai === 2 && !q.image;
   $('optsWrap').innerHTML = '';
   for (let o = 1; o <= q.optionCount; o++) {
     const b = document.createElement('button');

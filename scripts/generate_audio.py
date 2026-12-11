@@ -15,19 +15,25 @@ DATA_FILE = ROOT / "data" / "questions.json"
 AUDIO_DIR = ROOT / "audio"
 TMP_DIR = ROOT / ".tmp_audio"
 
-# 8 distinct voice personas matching jft-mock-cbt for natural, N5 learner-friendly Listening pace
+# Natural N5-paced personas (keep KeitaNeural pitch minimal to avoid robotic artifacts)
 VOICES = {
-    "N":           {"voice": "ja-JP-NanamiNeural", "rate": "-18%", "pitch": "-2Hz"},
-    "announcer_f": {"voice": "ja-JP-NanamiNeural", "rate": "-18%", "pitch": "-2Hz"},
-    "announcer_m": {"voice": "ja-JP-KeitaNeural",  "rate": "-18%", "pitch": "-4Hz"},
-    "young_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-14%", "pitch": "+8Hz"},
-    "staff_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "+0Hz"},
-    "calm_f":      {"voice": "ja-JP-NanamiNeural", "rate": "-17%", "pitch": "-10Hz"},
-    "young_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-14%", "pitch": "+8Hz"},
-    "staff_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-16%", "pitch": "+0Hz"},
-    "manager_m":   {"voice": "ja-JP-KeitaNeural",  "rate": "-17%", "pitch": "-12Hz"},
-    "F":           {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "+0Hz"},
-    "M":           {"voice": "ja-JP-KeitaNeural",  "rate": "-15%", "pitch": "+0Hz"},
+    "N":           {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "-2Hz"},
+    "announcer_f": {"voice": "ja-JP-NanamiNeural", "rate": "-16%", "pitch": "-2Hz"},
+    "announcer_m": {"voice": "ja-JP-KeitaNeural",  "rate": "-11%", "pitch": "-2Hz"},
+    "young_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-13%", "pitch": "+6Hz"},
+    "staff_f":     {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "+0Hz"},
+    "calm_f":      {"voice": "ja-JP-NanamiNeural", "rate": "-15%", "pitch": "-6Hz"},
+    "young_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-9%",  "pitch": "+1Hz"},
+    "staff_m":     {"voice": "ja-JP-KeitaNeural",  "rate": "-11%", "pitch": "+0Hz"},
+    "manager_m":   {"voice": "ja-JP-KeitaNeural",  "rate": "-12%", "pitch": "-3Hz"},
+    "F":           {"voice": "ja-JP-NanamiNeural", "rate": "-14%", "pitch": "+0Hz"},
+    "M":           {"voice": "ja-JP-KeitaNeural",  "rate": "-10%", "pitch": "+0Hz"},
+}
+
+OPT_NUM_JP = {
+    "1": "いち、",
+    "2": "に、",
+    "3": "さん、",
 }
 
 # Context-aware persona mapping per question so each character sounds distinct and natural
@@ -175,7 +181,7 @@ async def build_question(q: dict, silences: dict[str, Path], chime: Path, sem: a
         opt_role = personas.get("opt", "staff_m")
         for opt in q["spokenOptions"]:
             num_part, body = opt.split(" ", 1)
-            add_tts(f"{num_part}。", opt_role)
+            add_tts(OPT_NUM_JP.get(num_part, num_part), opt_role)
             segments.append(silences["0.45"])
             add_tts(body, opt_role)
             segments.append(silences["1.0"])
@@ -189,7 +195,7 @@ async def build_question(q: dict, silences: dict[str, Path], chime: Path, sem: a
         segments.append(silences["1.1"])
         for opt in q["spokenOptions"]:
             num_part, body = opt.split(" ", 1)
-            add_tts(f"{num_part}。", r_role)
+            add_tts(OPT_NUM_JP.get(num_part, num_part), r_role)
             segments.append(silences["0.45"])
             add_tts(body, r_role)
             segments.append(silences["1.0"])
@@ -206,6 +212,7 @@ async def build_question(q: dict, silences: dict[str, Path], chime: Path, sem: a
     run_ffmpeg([
         "-f", "concat", "-safe", "0",
         "-i", str(concat_list),
+        "-af", "highpass=f=85,lowpass=f=7200",
         "-c:a", "libmp3lame", "-b:a", "64k", "-ar", "24000", "-ac", "1",
         str(out_mp3),
     ])
