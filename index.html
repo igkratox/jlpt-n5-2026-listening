@@ -2062,10 +2062,10 @@ function downloadListenPng(mode = 'cert') {
     } else {
       ctx.fillText(`${res.scaled} / 60`, W / 2, circY + 8);
       ctx.fillStyle = '#64748b'; ctx.font = '13px system-ui,sans-serif';
-      ctx.fillText(`Raw: ${res.raw} / ${EXAM_DATA.questions.length} · Rank #${res.rank.toLocaleString()} (Top ${(100 - res.percentile).toFixed(1)}%)`, W / 2, circY + 32);
+      ctx.fillText(`Raw: ${res.raw} / ${EXAM_DATA.questions.length} Qs`, W / 2, circY + 32);
 
       // Mondai 1-4 boxes
-      const mY = circY + 86, mW = (fullW - 70) / 4, mH = 62;
+      const mY = circY + 84, mW = (fullW - 70) / 4, mH = 62;
       mondaiCards.forEach(({ m, items }, mi) => {
         const ok = items.filter(x => state.answers[x.i] === x.q.answer).length;
         const mx = pad + 20 + mi * (mW + 10);
@@ -2077,10 +2077,12 @@ function downloadListenPng(mode = 'cert') {
         ctx.fillText(m.title, mx + mW / 2, mY + 46);
       });
 
+      ctx.fillStyle = '#475569'; ctx.font = 'bold 12px system-ui,sans-serif';
+      ctx.fillText(`Est. Rank: #${res.rank.toLocaleString()} / 15,200 (Top ${(100 - res.percentile).toFixed(1)}%)  ·  IRT θ = ${res.theta.toFixed(2)}`, W / 2, cy + certH - 42);
       ctx.fillStyle = passed ? '#16a34a' : '#dc2626'; ctx.font = 'bold 13px system-ui,sans-serif';
       ctx.fillText(
-        (passed ? 'Listening Sectional Pass Mark (≥ 19/60) Met!' : 'Below Listening Sectional Pass Mark (19/60)') + `  ·  IRT θ = ${res.theta.toFixed(2)}`,
-        W / 2, cy + certH - 22
+        passed ? 'Listening Sectional Pass Mark (≥ 19/60) Met!' : 'Below Listening Sectional Pass Mark (19/60)',
+        W / 2, cy + certH - 18
       );
     }
     ctx.textAlign = 'left';
