@@ -9,7 +9,7 @@
   --bg: #f4f6fb;
   --card: #ffffff;
   --tx: #111827;
-  --mu: #6b7280;
+  --mu: #4b5563;
   --bd: #d1d5db;
   --ac: #1d4ed8;
   --ac-soft: #eff6ff;
@@ -17,21 +17,24 @@
   --ok-soft: #dcfce7;
   --bad: #b91c1c;
   --bad-soft: #fee2e2;
-  --warn: #b45309;
+  --warn: #92400e;
   --warn-soft: #fef3c7;
   --sh: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 * { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+.btn:focus-visible, .filter-btn.active:focus-visible { outline: 3px solid #1e3a8a; box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.25); }
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   background: var(--bg);
   color: var(--tx);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 .hide { display: none !important; }
 .wrap {
-  max-width: 820px;
+  max-width: 840px;
   margin: 0 auto;
   padding: 16px;
 }
@@ -48,14 +51,14 @@ body {
   color: #fff;
   border: none;
 }
-.hero h1 { margin: 4px 0 6px; font-size: 22px; }
+.hero h1 { margin: 4px 0 6px; font-size: 22px; text-wrap: balance; }
 .pill {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  background: rgba(255,255,255,0.18);
+  background: rgba(15, 23, 42, 0.28);
 }
 .tag {
   display: inline-block;
@@ -102,7 +105,8 @@ input, select {
 .btn.bad { background: var(--bad); border-color: var(--bad); }
 .btn.sm { padding: 7px 12px; font-size: 13px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.grid2.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .stat-box {
   background: var(--bg);
   border: 1px solid var(--bd);
@@ -110,7 +114,7 @@ input, select {
   padding: 12px;
   text-align: center;
 }
-.stat-val { font-size: 24px; font-weight: 900; color: var(--ac); }
+.stat-val { font-size: 22px; font-weight: 900; color: var(--ac); font-variant-numeric: tabular-nums; }
 .stat-lbl { font-size: 12px; font-weight: 700; color: var(--mu); }
 .topbar {
   position: sticky;
@@ -124,6 +128,9 @@ input, select {
   align-items: center;
   gap: 10px;
 }
+.topbar > div:first-child { min-width: 0; }
+.topbar #topName { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar > .row { flex-shrink: 0; }
 .timer {
   font-variant-numeric: tabular-nums;
   font-weight: 900;
@@ -160,9 +167,11 @@ input, select {
   margin: 0 auto 14px;
   border-radius: 10px;
   border: 1.5px solid var(--bd);
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  outline-offset: -1px;
   background: #fff;
 }
-.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .opt-btn {
   padding: 13px 14px;
   border-radius: 12px;
@@ -176,8 +185,9 @@ input, select {
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: all 0.12s;
+  transition: transform 0.1s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
 }
+.opt-btn:active, .pal-btn:active, .filter-btn:active { transform: scale(0.98); }
 .opt-btn:hover { border-color: var(--ac); background: var(--ac-soft); }
 .opt-btn.sel {
   border-color: var(--ac);
@@ -194,20 +204,24 @@ input, select {
   justify-content: center;
   font-weight: 900;
   flex: none;
+  font-variant-numeric: tabular-nums;
 }
 .palette {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 6px;
 }
 .pal-btn {
-  padding: 6px 0;
+  min-height: 44px;
+  padding: 0;
   border-radius: 8px;
   border: 1.5px solid var(--bd);
   background: #fff;
   font-weight: 700;
   font-size: 13px;
   cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.1s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out;
 }
 .pal-btn.cur { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(29,78,216,0.2); }
 .pal-btn.ans { background: var(--ac-soft); border-color: var(--ac); color: var(--ac); }
@@ -262,6 +276,19 @@ input, select {
   border-color: var(--ac);
   color: #fff;
 }
+@media (max-width: 520px) {
+  .grid2.cols-2 { grid-template-columns: 1fr; }
+  #resultView .cert-box .row.no-print { display: grid; grid-template-columns: 1fr; }
+  #resultView .cert-box .row.no-print .btn,
+  #savedResultBanner .row .btn { width: 100%; }
+  #savedResultBanner > .row { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .btn.sm, .filter-btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .opt-btn, .pal-btn, .filter-btn, .prog-fill { transition: none; }
+}
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }
@@ -283,8 +310,21 @@ input, select {
 
   <div id="combinedBanner" class="card hide" style="border-color:var(--ok);background:var(--ok-soft);color:#14532d;font-size:14px;font-weight:700"></div>
 
+  <div id="savedResultBanner" class="card hide" style="border-color:var(--ok);background:var(--ok-soft)">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#14532d">✓ Previous Listening Result Saved</div>
+        <div id="savedResultMeta" style="font-size:13px;color:#166534;margin-top:2px"></div>
+      </div>
+      <div class="row">
+        <button class="btn ok sm" id="viewSavedBtn">View / Download Result</button>
+        <button class="btn sec sm" id="clearSavedBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
-    <div class="grid2" style="margin-bottom:14px">
+    <div class="grid2 cols-2" style="margin-bottom:14px">
       <div>
         <label for="stuName">Examinee Name (受験者名)</label>
         <input id="stuName" placeholder="e.g. Tanaka / Your Name">
@@ -383,7 +423,7 @@ input, select {
     <h2 id="resTitle" style="margin:4px 0">Score Certificate</h2>
     <div id="resName" style="font-size:15px;font-weight:700;color:var(--mu);margin-bottom:14px"></div>
 
-    <div class="grid2" style="margin-bottom:14px">
+    <div class="grid2 cols-2" style="margin-bottom:14px">
       <div class="stat-box">
         <div class="stat-val" id="resScaled">0 / 60</div>
         <div class="stat-lbl">JLPT Scaled Score (Pass ≥ 19)</div>
@@ -405,8 +445,11 @@ input, select {
     <div id="resSummaryNote" style="font-size:13px;color:var(--mu);margin-bottom:14px"></div>
 
     <div class="row no-print" style="justify-content:center">
+      <button class="btn sec" id="dlCertBtn">Download Certificate PNG</button>
+      <button class="btn sec" id="dlSheetBtn">Download Answer Sheet PNG</button>
+      <button class="btn" id="dlBothBtn">Download Both (PNG)</button>
       <button class="btn sec" onclick="window.print()">Print / Save PDF</button>
-      <button class="btn" id="retryBtn">Retake Exam</button>
+      <button class="btn sec" id="retryBtn">New Exam (Retake)</button>
     </div>
   </div>
 
@@ -1434,6 +1477,8 @@ function computeIrtScore(questions, answers) {
   return { raw, theta, scaled, percentile, rank };
 }
 
+const STORAGE_KEY = 'jlpt_n5_2026_listen_state_v1';
+
 let state = {
   name: 'Examinee',
   mode: 'real',
@@ -1441,10 +1486,49 @@ let state = {
   answers: Array(EXAM_DATA.questions.length).fill(null),
   playedCount: Array(EXAM_DATA.questions.length).fill(0),
   secondsLeft: 30 * 60,
-  timerId: null
+  endsAt: 0,
+  timerId: null,
+  lastRes: null,
+  completedAt: null
 };
 
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveStorage(patch) {
+  try {
+    const cur = loadStorage();
+    const next = Object.assign({}, cur, patch);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch (e) {}
+}
+
+function saveExamProgress() {
+  saveStorage({
+    phase: 'exam',
+    name: state.name,
+    mode: state.mode,
+    idx: state.idx,
+    answers: state.answers,
+    playedCount: state.playedCount,
+    endsAt: state.endsAt,
+    combinedVg: COMBINED_VG
+  });
+}
+
 const player = $('player');
+
+function escHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
 
 let COMBINED_VG = null;
 function loadCombinedHash() {
@@ -1454,9 +1538,36 @@ function loadCombinedHash() {
     const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(m[1]))));
     const parsed = JSON.parse(jsonStr);
     if (parsed && typeof parsed.vgScaled === 'number') {
-      COMBINED_VG = parsed;
+      COMBINED_VG = {
+        name: String(parsed.name || 'Examinee'),
+        p1Raw: Number(parsed.p1Raw) || 0,
+        p1Total: Number(parsed.p1Total) || 21,
+        p2Raw: Number(parsed.p2Raw) || 0,
+        p2Total: Number(parsed.p2Total) || 22,
+        vgScaled: Number(parsed.vgScaled) || 0,
+        vgTheta: Number(parsed.vgTheta) || 0
+      };
     }
   } catch (e) {}
+}
+
+function startListenTimer(customEndsAt) {
+  clearInterval(state.timerId);
+  state.endsAt = customEndsAt || (Date.now() + EXAM_DATA.exam.durationMinutes * 60 * 1000);
+  state.secondsLeft = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
+  updateTimerUi();
+  if (state.secondsLeft <= 0) {
+    submitExam();
+    return;
+  }
+  state.timerId = setInterval(() => {
+    state.secondsLeft = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
+    updateTimerUi();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerId);
+      submitExam();
+    }
+  }, 1000);
 }
 
 function initStart() {
@@ -1470,6 +1581,7 @@ function initStart() {
   $('mondaiSummary').innerHTML = EXAM_DATA.mondaiInfo.map(m =>
     `<div style="margin-bottom:6px"><strong>${m.title}</strong> (${m.count} Qs, ${m.options} options) — ${m.subtitle}</div>`
   ).join('');
+  restoreFromStorage();
 }
 
 function startExam() {
@@ -1478,7 +1590,8 @@ function startExam() {
   state.idx = 0;
   state.answers.fill(null);
   state.playedCount.fill(0);
-  state.secondsLeft = EXAM_DATA.exam.durationMinutes * 60;
+  state.lastRes = null;
+  state.completedAt = null;
 
   $('startView').classList.add('hide');
   $('resultView').classList.add('hide');
@@ -1486,14 +1599,8 @@ function startExam() {
   $('topName').textContent = state.name;
   $('qModeTag').textContent = state.mode === 'real' ? 'Real Mode (1-Play)' : 'Practice Mode';
 
-  clearInterval(state.timerId);
-  updateTimerUi();
-  state.timerId = setInterval(() => {
-    state.secondsLeft--;
-    updateTimerUi();
-    if (state.secondsLeft <= 0) submitExam();
-  }, 1000);
-
+  startListenTimer();
+  saveExamProgress();
   renderQuestion();
 }
 
@@ -1519,6 +1626,7 @@ function renderQuestion() {
   // Image
   if (q.image) {
     $('qImage').src = q.image;
+    $('qImage').alt = `Question ${state.idx + 1} illustration`;
     $('qImage').classList.remove('hide');
   } else {
     $('qImage').classList.add('hide');
@@ -1539,10 +1647,12 @@ function renderQuestion() {
   for (let o = 1; o <= q.optionCount; o++) {
     const b = document.createElement('button');
     b.className = 'opt-btn' + (state.answers[state.idx] === o ? ' sel' : '');
+    b.setAttribute('aria-pressed', String(state.answers[state.idx] === o));
     const lbl = showLabels ? q.optionLabels[o - 1].replace(/^\d+:\s*/, '') : `Option ${o}`;
     b.innerHTML = `<span class="opt-num">${o}</span><span>${lbl}</span>`;
     b.onclick = () => {
       state.answers[state.idx] = o;
+      saveExamProgress();
       renderQuestionOptsOnly();
       renderPalette();
     };
@@ -1557,7 +1667,9 @@ function renderQuestion() {
 function renderQuestionOptsOnly() {
   const sel = state.answers[state.idx];
   Array.from($('optsWrap').children).forEach((b, i) => {
-    b.classList.toggle('sel', sel === i + 1);
+    const isSel = sel === i + 1;
+    b.classList.toggle('sel', isSel);
+    b.setAttribute('aria-pressed', String(isSel));
   });
 }
 
@@ -1567,7 +1679,9 @@ function renderPalette() {
     const b = document.createElement('button');
     b.className = 'pal-btn' + (i === state.idx ? ' cur' : '') + (state.answers[i] !== null ? ' ans' : '');
     b.textContent = i + 1;
-    b.onclick = () => { state.idx = i; renderQuestion(); };
+    b.setAttribute('aria-label', `Question ${i + 1}`);
+    if (i === state.idx) b.setAttribute('aria-current', 'step');
+    b.onclick = () => { state.idx = i; saveExamProgress(); renderQuestion(); };
     $('paletteWrap').appendChild(b);
   });
 }
@@ -1592,6 +1706,7 @@ $('playBtn').onclick = () => {
   if (player.paused) {
     if (player.currentTime === 0 || player.ended) {
       state.playedCount[state.idx]++;
+      saveExamProgress();
     }
     player.play();
   } else if (state.mode === 'practice') {
@@ -1617,9 +1732,9 @@ $('togglePeekBtn').onclick = () => {
   $('practiceScriptBody').classList.toggle('hide');
 };
 
-$('prevBtn').onclick = () => { if (state.idx > 0) { state.idx--; renderQuestion(); } };
+$('prevBtn').onclick = () => { if (state.idx > 0) { state.idx--; saveExamProgress(); renderQuestion(); } };
 $('nextBtn').onclick = () => {
-  if (state.idx < EXAM_DATA.questions.length - 1) { state.idx++; renderQuestion(); }
+  if (state.idx < EXAM_DATA.questions.length - 1) { state.idx++; saveExamProgress(); renderQuestion(); }
   else submitExam();
 };
 $('finishBtn').onclick = () => {
@@ -1662,6 +1777,8 @@ function renderReviewList() {
   $('filterWrongBtn').textContent = `শুধু ভুলগুলো (${wrongCount})`;
   $('filterAllBtn').classList.toggle('active', reviewFilter === 'all');
   $('filterWrongBtn').classList.toggle('active', reviewFilter === 'wrong');
+  $('filterAllBtn').setAttribute('aria-pressed', String(reviewFilter === 'all'));
+  $('filterWrongBtn').setAttribute('aria-pressed', String(reviewFilter === 'wrong'));
 
   const items = EXAM_DATA.questions
     .map((q, i) => ({ q, i, ok: state.answers[i] === q.answer }))
@@ -1689,7 +1806,7 @@ function renderReviewList() {
       <div style="font-size:13px;margin-bottom:6px">
         Your Answer: <strong>${u ?? 'No Answer'}</strong> · Correct Answer: <strong style="color:var(--ok)">${q.answer} (${q.optionLabels[q.answer - 1]})</strong>
       </div>
-      ${q.image ? `<img src="${q.image}" style="max-width:300px;border-radius:8px;border:1px solid var(--bd);display:block;margin:6px 0">` : ''}
+      ${q.image ? `<img src="${q.image}" alt="Question ${i + 1} illustration" style="max-width:300px;border-radius:8px;border:1px solid var(--bd);display:block;margin:6px 0">` : ''}
       <audio controls preload="none" src="${q.audio}" style="width:100%;height:34px;margin:4px 0"></audio>
       <div class="script-box">
         ${formatScriptHtml(q, true)}
@@ -1704,14 +1821,31 @@ function renderReviewList() {
 $('filterAllBtn').onclick = () => { reviewFilter = 'all'; renderReviewList(); };
 $('filterWrongBtn').onclick = () => { reviewFilter = 'wrong'; renderReviewList(); };
 
-function submitExam() {
+function submitExam(skipSave) {
   clearInterval(state.timerId);
   player.pause();
+  $('startView').classList.add('hide');
   $('examView').classList.add('hide');
   $('resultView').classList.remove('hide');
 
-  const res = computeIrtScore(EXAM_DATA.questions, state.answers);
+  const res = state.lastRes || computeIrtScore(EXAM_DATA.questions, state.answers);
+  state.lastRes = res;
+  if (!state.completedAt) state.completedAt = new Date().toLocaleString();
   const passed = res.scaled >= 19;
+
+  if (!skipSave) {
+    saveStorage({
+      phase: 'result',
+      lastResult: {
+        name: state.name,
+        mode: state.mode,
+        answers: state.answers.slice(),
+        res,
+        combinedVg: COMBINED_VG,
+        completedAt: state.completedAt
+      }
+    });
+  }
 
   $('resName').textContent = `Examinee: ${state.name} · Mode: ${state.mode === 'real' ? 'Real JLPT' : 'Practice'}`;
   $('resScaled').textContent = `${res.scaled} / 60`;
@@ -1746,7 +1880,7 @@ function submitExam() {
     $('combinedResultCard').innerHTML = `
       <div class="tag ${overallPass ? 'ok' : 'bad'}" style="margin-bottom:8px">JLPT N5 FULL COMBINED RESULT (180 MARKS)</div>
       <h2 style="margin:4px 0">${overallPass ? '🎉 合格 PASSED' : '不合格 NOT PASSED'} — ${totScaled} / 180</h2>
-      <div style="font-size:14px;color:var(--mu);margin-bottom:12px">Examinee: <strong>${state.name}</strong> · Pass Rule: Total ≥ 80/180, Part 1+2 ≥ 38/120, Listening ≥ 19/60</div>
+      <div style="font-size:14px;color:var(--mu);margin-bottom:12px">Examinee: <strong>${escHtml(state.name)}</strong> · Pass Rule: Total ≥ 80/180, Part 1+2 ≥ 38/120, Listening ≥ 19/60</div>
       <div class="grid2" style="margin-bottom:10px">
         <div class="stat-box"><div class="stat-val">${totRaw} / ${totQs}</div><div class="stat-lbl">Total Correct (67 Qs)</div></div>
         <div class="stat-box"><div class="stat-val">${COMBINED_VG.p1Raw} / ${COMBINED_VG.p1Total}</div><div class="stat-lbl">Part 1 (文字・語彙)</div></div>
@@ -1770,9 +1904,300 @@ function submitExam() {
 
 $('startBtn').onclick = startExam;
 $('retryBtn').onclick = () => {
+  saveStorage({ phase: 'start' });
   $('resultView').classList.add('hide');
   $('startView').classList.remove('hide');
+  renderSavedBanner();
 };
+
+function renderSavedBanner() {
+  const lr = loadStorage().lastResult;
+  if (lr && lr.res) {
+    const passed = lr.res.scaled >= 19;
+    const combTxt = lr.combinedVg ? ` · Combined: ${lr.combinedVg.vgScaled + lr.res.scaled}/180` : '';
+    $('savedResultBanner').classList.remove('hide');
+    $('savedResultMeta').textContent =
+      `${lr.name} · Listening ${lr.res.scaled}/60 (${passed ? '合格 PASS' : '不合格 FAIL'})${combTxt} · Raw ${lr.res.raw}/${EXAM_DATA.questions.length} · ${lr.completedAt || ''}`;
+  } else {
+    $('savedResultBanner').classList.add('hide');
+  }
+}
+
+$('viewSavedBtn').onclick = () => {
+  const lr = loadStorage().lastResult;
+  if (!lr) return;
+  state.name = lr.name || 'Examinee';
+  state.mode = lr.mode || 'real';
+  state.answers = Array.isArray(lr.answers) ? lr.answers.slice() : Array(EXAM_DATA.questions.length).fill(null);
+  state.lastRes = lr.res;
+  state.completedAt = lr.completedAt || new Date().toLocaleString();
+  if (lr.combinedVg && !COMBINED_VG) COMBINED_VG = lr.combinedVg;
+  saveStorage({ phase: 'result' });
+  submitExam(true);
+};
+
+$('clearSavedBtn').onclick = () => {
+  if (!confirm('Saved listening result মুছে ফেলবেন?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderSavedBanner();
+};
+
+function downloadListenPng(mode = 'cert') {
+  const res = state.lastRes || computeIrtScore(EXAM_DATA.questions, state.answers);
+  const passed = res.scaled >= 19;
+  const wantCert = mode === 'cert' || mode === 'both';
+  const wantSheet = mode === 'sheet' || mode === 'both';
+  const hasComb = !!COMBINED_VG;
+
+  const W = 920, pad = 28, gap = 18, fullW = W - pad * 2, colW = (fullW - gap) / 2, rowH = 28;
+  const mondaiCards = EXAM_DATA.mondaiInfo.map(m => {
+    const items = EXAM_DATA.questions.map((q, i) => ({ q, i })).filter(x => x.q.mondai === m.mondai);
+    return { m, items };
+  });
+
+  const certH = wantCert ? (hasComb ? 516 : 410) : 0;
+  const boxTop = wantCert ? (88 + certH + 18) : 88;
+  const topPairH = Math.max(
+    94 + Math.ceil(mondaiCards[0].items.length / 2) * rowH + 14,
+    94 + Math.ceil(mondaiCards[1].items.length / 2) * rowH + 14
+  );
+  const botPairH = Math.max(
+    94 + Math.ceil(mondaiCards[2].items.length / 2) * rowH + 14,
+    94 + Math.ceil(mondaiCards[3].items.length / 2) * rowH + 14
+  );
+  const footH = 54;
+  const H = wantSheet ? (boxTop + topPairH + gap + botPairH + 14 + footH + pad) : (88 + certH + pad);
+
+  const dpr = 2, c = document.createElement('canvas');
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const rrect = (x, y, w, h, rad) => {
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, rad);
+    } else {
+      const rr = Math.min(rad, w / 2, h / 2);
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+  };
+  ctx.fillStyle = '#f4f6fb'; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#18181b'; ctx.font = 'bold 23px system-ui,sans-serif';
+  ctx.fillText(mode === 'cert' ? 'JLPT N5 Listening — Score Certificate' : (mode === 'sheet' ? 'JLPT N5 Listening — Answer Sheet' : 'JLPT N5 Listening — Full Report'), pad, 42, fullW);
+  ctx.fillStyle = '#64748b'; ctx.font = '14px system-ui,sans-serif';
+  ctx.fillText(`Examinee: ${state.name}  ·  Mode: ${state.mode === 'real' ? 'Real JLPT' : 'Practice'}  ·  ${state.completedAt || new Date().toLocaleString()}`, pad, 66, fullW);
+
+  if (wantCert) {
+    const cy = 88;
+    const overallPass = hasComb ? (COMBINED_VG.vgScaled >= 38 && passed && (COMBINED_VG.vgScaled + res.scaled) >= 80) : passed;
+    const tierCol = overallPass ? '#16a34a' : '#dc2626';
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = overallPass ? '#86efac' : '#fca5a5'; ctx.lineWidth = 2.5;
+    rrect(pad, cy, fullW, certH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px system-ui,sans-serif';
+    ctx.fillText(hasComb ? 'JLPT N5 FULL COMBINED RESULT (180 MARKS) · 2026年12月' : 'JLPT N5 聴解 (2026年12月) · IRT CALIBRATED REPORT', W / 2, cy + 32);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px system-ui,sans-serif';
+    ctx.fillText(hasComb ? 'Complete JLPT N5 Score Certificate' : 'Listening Score Certificate', W / 2, cy + 60);
+    ctx.fillStyle = '#475569'; ctx.font = 'bold 15px system-ui,sans-serif';
+    ctx.fillText(`Examinee: ${state.name}`, W / 2, cy + 84, fullW - 40);
+
+    const circY = cy + 168;
+    ctx.beginPath(); ctx.arc(W / 2, circY, 66, 0, Math.PI * 2);
+    ctx.fillStyle = overallPass ? '#f0fdf4' : '#fef2f2'; ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = tierCol; ctx.stroke();
+
+    ctx.fillStyle = tierCol; ctx.font = 'bold 15px system-ui,sans-serif';
+    ctx.fillText(overallPass ? '合格 PASS' : '不合格 FAIL', W / 2, circY - 25);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 28px system-ui,sans-serif';
+    if (hasComb) {
+      const totScaled = COMBINED_VG.vgScaled + res.scaled;
+      const totRaw = COMBINED_VG.p1Raw + COMBINED_VG.p2Raw + res.raw;
+      const totQs = COMBINED_VG.p1Total + COMBINED_VG.p2Total + EXAM_DATA.questions.length;
+      ctx.fillText(`${totScaled} / 180`, W / 2, circY + 8);
+      ctx.fillStyle = '#64748b'; ctx.font = '13px system-ui,sans-serif';
+      ctx.fillText(`Raw: ${totRaw} / ${totQs} Qs`, W / 2, circY + 32);
+
+      // 3-box combined breakdown
+      const bY = circY + 84, bW = (fullW - 60) / 3, bH = 66;
+      const combBoxes = [
+        { v: `${COMBINED_VG.p1Raw}/${COMBINED_VG.p1Total}`, l: 'Part 1 (文字・語彙)', s: 'Vocab & Kanji' },
+        { v: `${COMBINED_VG.p2Raw}/${COMBINED_VG.p2Total}`, l: 'Part 2 (文法・読解)', s: `P1+2 Scaled: ${COMBINED_VG.vgScaled}/120` },
+        { v: `${res.scaled}/60`, l: 'Listening (聴解)', s: `Raw: ${res.raw}/24 (${passed ? 'PASS' : 'FAIL'})` }
+      ];
+      combBoxes.forEach((bx, bi) => {
+        const bxX = pad + 20 + bi * (bW + 10);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+        rrect(bxX, bY, bW, bH, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px system-ui,sans-serif';
+        ctx.fillText(bx.v, bxX + bW / 2, bY + 24);
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 11px system-ui,sans-serif';
+        ctx.fillText(bx.l, bxX + bW / 2, bY + 41);
+        ctx.fillStyle = '#64748b'; ctx.font = '10px system-ui,sans-serif';
+        ctx.fillText(bx.s, bxX + bW / 2, bY + 56);
+      });
+
+      // Mondai 1-4 row
+      const mY = bY + bH + 14, mW = (fullW - 70) / 4, mH = 54;
+      mondaiCards.forEach(({ m, items }, mi) => {
+        const ok = items.filter(x => state.answers[x.i] === x.q.answer).length;
+        const mx = pad + 20 + mi * (mW + 10);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#e2e8f0';
+        rrect(mx, mY, mW, mH, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px system-ui,sans-serif';
+        ctx.fillText(`${ok} / ${items.length}`, mx + mW / 2, mY + 23);
+        ctx.fillStyle = '#64748b'; ctx.font = '11px system-ui,sans-serif';
+        ctx.fillText(m.title, mx + mW / 2, mY + 41);
+      });
+
+      ctx.fillStyle = overallPass ? '#16a34a' : '#dc2626'; ctx.font = 'bold 12px system-ui,sans-serif';
+      ctx.fillText('Pass Rule: Total ≥ 80/180 · Part 1+2 ≥ 38/120 · Listening ≥ 19/60', W / 2, cy + certH - 20);
+    } else {
+      ctx.fillText(`${res.scaled} / 60`, W / 2, circY + 8);
+      ctx.fillStyle = '#64748b'; ctx.font = '13px system-ui,sans-serif';
+      ctx.fillText(`Raw: ${res.raw} / ${EXAM_DATA.questions.length} · Rank #${res.rank.toLocaleString()} (Top ${(100 - res.percentile).toFixed(1)}%)`, W / 2, circY + 32);
+
+      // Mondai 1-4 boxes
+      const mY = circY + 86, mW = (fullW - 70) / 4, mH = 62;
+      mondaiCards.forEach(({ m, items }, mi) => {
+        const ok = items.filter(x => state.answers[x.i] === x.q.answer).length;
+        const mx = pad + 20 + mi * (mW + 10);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+        rrect(mx, mY, mW, mH, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px system-ui,sans-serif';
+        ctx.fillText(`${ok} / ${items.length}`, mx + mW / 2, mY + 26);
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 11px system-ui,sans-serif';
+        ctx.fillText(m.title, mx + mW / 2, mY + 46);
+      });
+
+      ctx.fillStyle = passed ? '#16a34a' : '#dc2626'; ctx.font = 'bold 13px system-ui,sans-serif';
+      ctx.fillText(
+        (passed ? 'Listening Sectional Pass Mark (≥ 19/60) Met!' : 'Below Listening Sectional Pass Mark (19/60)') + `  ·  IRT θ = ${res.theta.toFixed(2)}`,
+        W / 2, cy + certH - 22
+      );
+    }
+    ctx.textAlign = 'left';
+  }
+
+  if (wantSheet) {
+    let totOk = 0, totBad = 0, totBlank = 0;
+    const layouts = [
+      { x: pad, y: boxTop, w: colW, h: topPairH },
+      { x: pad + colW + gap, y: boxTop, w: colW, h: topPairH },
+      { x: pad, y: boxTop + topPairH + gap, w: colW, h: botPairH },
+      { x: pad + colW + gap, y: boxTop + topPairH + gap, w: colW, h: botPairH }
+    ];
+
+    mondaiCards.forEach(({ m, items }, mi) => {
+      const { x, y, w, h } = layouts[mi];
+      const okCount = items.filter(x => state.answers[x.i] === x.q.answer).length;
+      const badCount = items.filter(x => state.answers[x.i] !== null && state.answers[x.i] !== x.q.answer).length;
+      const blankCount = items.length - okCount - badCount;
+      totOk += okCount; totBad += badCount; totBlank += blankCount;
+
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+      rrect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px system-ui,sans-serif';
+      ctx.fillText(`${m.title} (${items.length} Qs)`, x + 16, y + 28);
+
+      const pct = Math.round((okCount * 100) / items.length);
+      ctx.font = 'bold 13px system-ui,sans-serif';
+      ctx.fillStyle = '#16a34a'; ctx.fillText(`Right: ${okCount} (${pct}%)`, x + 16, y + 52);
+      ctx.fillStyle = '#dc2626'; ctx.fillText(`Wrong: ${badCount}`, x + 140, y + 52);
+      ctx.fillStyle = '#64748b'; ctx.fillText(`Blank: ${blankCount}`, x + 230, y + 52);
+
+      ctx.strokeStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(x + 14, y + 66); ctx.lineTo(x + w - 14, y + 66); ctx.stroke();
+
+      const cellW = (w - 32 - 10) / 2;
+      items.forEach(({ q, i }, idxInM) => {
+        const col = idxInM % 2, row = Math.floor(idxInM / 2);
+        const cx = x + 16 + col * (cellW + 10);
+        const ry = y + 78 + row * rowH;
+        const u = state.answers[i];
+        const isOk = u === q.answer;
+        const isBlank = u === null;
+
+        ctx.fillStyle = isOk ? '#dcfce7' : (isBlank ? '#f1f5f9' : '#fee2e2');
+        rrect(cx, ry, cellW, rowH - 4, 6); ctx.fill();
+
+        ctx.fillStyle = '#0f172a'; ctx.font = '13px system-ui,sans-serif';
+        ctx.fillText(`Q${i + 1} (${q.num}番)`, cx + 8, ry + 17);
+
+        const valStr = isBlank ? `— → ${q.answer}` : (isOk ? `${u} ✓` : `${u} ✕ → ${q.answer}`);
+        ctx.fillStyle = isOk ? '#16a34a' : (isBlank ? '#64748b' : '#dc2626');
+        ctx.font = 'bold 13px system-ui,sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(valStr, cx + cellW - 10, ry + 17);
+        ctx.textAlign = 'left';
+      });
+    });
+
+    const fy = boxTop + topPairH + gap + botPairH + 14;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+    rrect(pad, fy, fullW, footH, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px system-ui,sans-serif';
+    ctx.fillText(`Total: ${totOk}/${EXAM_DATA.questions.length} Correct  ·  Wrong: ${totBad}  ·  Blank: ${totBlank}  ·  Listening: ${res.scaled}/60 (${passed ? 'PASS' : 'FAIL'})`, pad + 18, fy + 32);
+  }
+
+  c.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const safeName = (state.name || 'examinee').replace(/[^a-z0-9_-]/gi, '_');
+    a.download = `JLPT_N5_Listening_${mode}_${safeName}.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }, 'image/png');
+}
+
+$('dlCertBtn').onclick = () => downloadListenPng('cert');
+$('dlSheetBtn').onclick = () => downloadListenPng('sheet');
+$('dlBothBtn').onclick = () => downloadListenPng('both');
+
+function restoreFromStorage() {
+  renderSavedBanner();
+  const saved = loadStorage();
+  if (saved.lastResult && saved.lastResult.name && !COMBINED_VG) {
+    $('stuName').value = saved.lastResult.name;
+  }
+  if (saved.phase === 'exam' && Array.isArray(saved.answers) && !COMBINED_VG) {
+    state.name = saved.name || 'Examinee';
+    state.mode = saved.mode === 'practice' ? 'practice' : 'real';
+    state.idx = typeof saved.idx === 'number' ? saved.idx : 0;
+    state.answers = saved.answers.slice(0, EXAM_DATA.questions.length);
+    while (state.answers.length < EXAM_DATA.questions.length) state.answers.push(null);
+    state.playedCount = Array.isArray(saved.playedCount) ? saved.playedCount.slice(0, EXAM_DATA.questions.length) : Array(EXAM_DATA.questions.length).fill(0);
+    while (state.playedCount.length < EXAM_DATA.questions.length) state.playedCount.push(0);
+    if (saved.combinedVg && !COMBINED_VG) COMBINED_VG = saved.combinedVg;
+
+    $('stuName').value = state.name;
+    $('examMode').value = state.mode;
+    $('startView').classList.add('hide');
+    $('resultView').classList.add('hide');
+    $('examView').classList.remove('hide');
+    $('topName').textContent = state.name;
+    $('qModeTag').textContent = state.mode === 'real' ? 'Real Mode (1-Play)' : 'Practice Mode';
+
+    startListenTimer(saved.endsAt);
+    renderQuestion();
+  } else if (saved.phase === 'result' && saved.lastResult && !COMBINED_VG) {
+    const lr = saved.lastResult;
+    state.name = lr.name || 'Examinee';
+    state.mode = lr.mode || 'real';
+    state.answers = Array.isArray(lr.answers) ? lr.answers.slice() : Array(EXAM_DATA.questions.length).fill(null);
+    state.lastRes = lr.res;
+    state.completedAt = lr.completedAt || new Date().toLocaleString();
+    if (lr.combinedVg) COMBINED_VG = lr.combinedVg;
+    submitExam(true);
+  }
+}
 
 initStart();
 </script>
