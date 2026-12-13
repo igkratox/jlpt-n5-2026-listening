@@ -453,6 +453,12 @@ input, select {
     </div>
   </div>
 
+  <div class="no-print" style="margin:14px 0 18px;display:flex;justify-content:center">
+    <button type="button" id="donateDevBtn" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(22,163,74,.28);display:inline-flex;align-items:center;gap:8px">
+      <span>💚</span><span>Donate to Dev</span>
+    </button>
+  </div>
+
 
   <div class="card">
     <h3 style="margin:0 0 10px;font-size:16px">Mondai Breakdown (問題別成績)</h3>
@@ -468,7 +474,23 @@ input, select {
         <button class="filter-btn" id="filterWrongBtn">শুধু ভুলগুলো (Only Wrong)</button>
       </div>
     </div>
+    <div class="filter-bar no-print hide" id="sectionFilterBar" style="margin-bottom:12px">
+      <button class="filter-btn active" id="secP1Btn">Part 1 (Vocab)</button>
+      <button class="filter-btn" id="secP2Btn">Part 2 (Grammar &amp; Reading)</button>
+      <button class="filter-btn" id="secListenBtn">Listening (聴解)</button>
+    </div>
     <div id="reviewList"></div>
+  </div>
+</div>
+
+<!-- DONATE MODAL -->
+<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px">
+  <div class="modal" style="max-width:680px;width:96%;padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px">
+      <strong style="color:#fff;font-size:15px">💚 Support the Developer</strong>
+      <button type="button" class="btn sec" id="closeDonateBtn" style="padding:6px 12px;font-size:12px">Close ✕</button>
+    </div>
+    <iframe id="donateFrame" title="Donate to Dev" style="width:100%;height:680px;border:none;border-radius:12px;background:transparent"></iframe>
   </div>
 </div>
 
@@ -1530,7 +1552,35 @@ function escHtml(str) {
   ));
 }
 
+const IS_LOCAL_HOST = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const VG_QUESTIONS_URL = IS_LOCAL_HOST
+  ? '../jlpt-n5-2026-vocab-grammar/data/questions.json'
+  : 'https://igkratox.github.io/jlpt-n5-2026-vocab-grammar/data/questions.json';
+const DONATION_HUB_URL = IS_LOCAL_HOST
+  ? 'http://localhost:3000'
+  : 'https://YOUR-DONATION-HUB.vercel.app';
+
 let COMBINED_VG = null;
+let VG_QUESTIONS = null;
+let vgLoadingPromise = null;
+
+function ensureVgQuestions() {
+  if (VG_QUESTIONS) return Promise.resolve(VG_QUESTIONS);
+  if (!COMBINED_VG || !Array.isArray(COMBINED_VG.vgAnswers)) return Promise.resolve(null);
+  if (!vgLoadingPromise) {
+    vgLoadingPromise = fetch(VG_QUESTIONS_URL)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data && Array.isArray(data.questions)) {
+          VG_QUESTIONS = data.questions;
+        }
+        return VG_QUESTIONS;
+      })
+      .catch(() => null);
+  }
+  return vgLoadingPromise;
+}
+
 function loadCombinedHash() {
   try {
     const m = (location.hash || '').match(/combined=([^&]+)/);
@@ -1545,8 +1595,10 @@ function loadCombinedHash() {
         p2Raw: Number(parsed.p2Raw) || 0,
         p2Total: Number(parsed.p2Total) || 22,
         vgScaled: Number(parsed.vgScaled) || 0,
-        vgTheta: Number(parsed.vgTheta) || 0
+        vgTheta: Number(parsed.vgTheta) || 0,
+        vgAnswers: Array.isArray(parsed.vgAnswers) ? parsed.vgAnswers : null
       };
+      ensureVgQuestions();
     }
   } catch (e) {}
 }
@@ -1770,22 +1822,103 @@ function formatScriptHtml(q, highlight = false) {
 }
 
 let reviewFilter = 'all';
+let reviewSection = 'listening';
+
+function applyVgClueHtml(text, clue) {
+  if (!clue || !text) return text;
+  return text.includes(clue) ? text.split(clue).join(`<mark class="ans-mark">${clue}</mark>`) : text;
+}
+
+function getVgPassageHtml(q) {
+  if (q.passageHtml) return q.passageHtml;
+  if (q.passage) return q.passage;
+  if (q.passageRef && VG_QUESTIONS) {
+    const ref = VG_QUESTIONS.find(x => x.id === q.passageRef);
+    return ref ? (ref.passageHtml || ref.passage || '') : '';
+  }
+  return '';
+}
 
 function renderReviewList() {
-  const wrongCount = EXAM_DATA.questions.filter((q, i) => state.answers[i] !== q.answer).length;
-  $('filterAllBtn').textContent = `সবগুলো (${EXAM_DATA.questions.length})`;
-  $('filterWrongBtn').textContent = `শুধু ভুলগুলো (${wrongCount})`;
+  const hasVg = Boolean(COMBINED_VG && Array.isArray(COMBINED_VG.vgAnswers) && VG_QUESTIONS);
+  $('sectionFilterBar').classList.toggle('hide', !hasVg);
+
+  if (!hasVg) {
+    reviewSection = 'listening';
+    if (COMBINED_VG && Array.isArray(COMBINED_VG.vgAnswers) && !VG_QUESTIONS) {
+      ensureVgQuestions().then(loaded => { if (loaded) renderReviewList(); });
+    }
+  }
+
+  const vgAnswers = hasVg ? COMBINED_VG.vgAnswers : [];
+  const p1All = hasVg ? VG_QUESTIONS.map((q, i) => ({ q, i, ok: vgAnswers[i] === q.answer })).filter(x => x.q.part === 1) : [];
+  const p2All = hasVg ? VG_QUESTIONS.map((q, i) => ({ q, i, ok: vgAnswers[i] === q.answer })).filter(x => x.q.part === 2) : [];
+  const lAll = EXAM_DATA.questions.map((q, i) => ({ q, i, ok: state.answers[i] === q.answer }));
+
+  const totalCount = p1All.length + p2All.length + lAll.length;
+  const totalWrong = p1All.filter(x => !x.ok).length + p2All.filter(x => !x.ok).length + lAll.filter(x => !x.ok).length;
+
+  $('filterAllBtn').textContent = `সবগুলো (${totalCount})`;
+  $('filterWrongBtn').textContent = `শুধু ভুলগুলো (${totalWrong})`;
   $('filterAllBtn').classList.toggle('active', reviewFilter === 'all');
   $('filterWrongBtn').classList.toggle('active', reviewFilter === 'wrong');
   $('filterAllBtn').setAttribute('aria-pressed', String(reviewFilter === 'all'));
   $('filterWrongBtn').setAttribute('aria-pressed', String(reviewFilter === 'wrong'));
 
-  const items = EXAM_DATA.questions
-    .map((q, i) => ({ q, i, ok: state.answers[i] === q.answer }))
-    .filter(x => reviewFilter === 'all' || !x.ok);
+  if (hasVg) {
+    const p1Filtered = p1All.filter(x => reviewFilter === 'all' || !x.ok);
+    const p2Filtered = p2All.filter(x => reviewFilter === 'all' || !x.ok);
+    const lFiltered = lAll.filter(x => reviewFilter === 'all' || !x.ok);
+
+    $('secP1Btn').textContent = `Part 1 (${p1Filtered.length})`;
+    $('secP2Btn').textContent = `Part 2 (${p2Filtered.length})`;
+    $('secListenBtn').textContent = `Listening (${lFiltered.length})`;
+    $('secP1Btn').classList.toggle('active', reviewSection === 'part1');
+    $('secP2Btn').classList.toggle('active', reviewSection === 'part2');
+    $('secListenBtn').classList.toggle('active', reviewSection === 'listening');
+  }
+
+  if (hasVg && (reviewSection === 'part1' || reviewSection === 'part2')) {
+    const source = reviewSection === 'part1' ? p1All : p2All;
+    const items = source.filter(x => reviewFilter === 'all' || !x.ok);
+    if (items.length === 0) {
+      $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 এই সেকশনে কোনো ভুল নেই!</div>`;
+      return;
+    }
+    $('reviewList').innerHTML = items.map(({ q, i, ok }) => {
+      const u = vgAnswers[i];
+      const diffTag = q.difficulty.includes('Hard') ? 'bad' : (q.difficulty === 'Easy' ? 'ok' : 'warn');
+      const pHtml = getVgPassageHtml(q);
+      const hlPassage = pHtml ? applyVgClueHtml(pHtml, q.clue) : '';
+      const hlAnsOpt = `<mark class="ans-mark">${q.answer}: ${q.opts[q.answer - 1]}</mark>`;
+      return `<div class="rev-item ${ok ? 'ok' : 'bad'}">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <strong>Q${i + 1} (Part ${q.part} · 問題${q.mondai} - ${q.num})</strong>
+          <div class="row">
+            <span class="tag ${diffTag}">${q.difficulty} · ${Math.round(q.n5PassRate * 100)}% N5 Pass</span>
+            <span class="tag ${ok ? 'ok' : 'bad'}">${ok ? '✓ Correct' : '✕ Wrong'}</span>
+          </div>
+        </div>
+        <div style="font-size:13px;margin-bottom:4px"><strong>কী চেয়েছে:</strong> ${q.askedBn || ''}</div>
+        <div style="font-size:13px;margin-bottom:6px">
+          Your Answer: <strong>${u ? `${u} (${q.opts[u - 1]})` : 'No Answer'}</strong> · Correct: ${hlAnsOpt}
+        </div>
+        <div class="script-box">
+          ${hlPassage ? `<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd)">${hlPassage}</div>` : ''}
+          <div><strong>প্রশ্ন:</strong> ${applyVgClueHtml(q.stem, q.clue)}</div>
+          <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--bd);color:#1e3a8a;font-weight:700">
+            বাংলা ব্যাখ্যা: <span style="font-weight:600;color:var(--tx)">${q.explanationBn || ''}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  const items = lAll.filter(x => reviewFilter === 'all' || !x.ok);
 
   if (items.length === 0) {
-    $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 কোনো ভুল নেই! ২৪/২৪ সবগুলো সঠিক হয়েছে!</div>`;
+    $('reviewList').innerHTML = `<div class="stat-box" style="color:var(--ok);font-weight:800">🎉 Listening এ কোনো ভুল নেই! ২৪/২৪ সবগুলো সঠিক হয়েছে!</div>`;
     return;
   }
 
@@ -1820,6 +1953,27 @@ function renderReviewList() {
 
 $('filterAllBtn').onclick = () => { reviewFilter = 'all'; renderReviewList(); };
 $('filterWrongBtn').onclick = () => { reviewFilter = 'wrong'; renderReviewList(); };
+$('secP1Btn').onclick = () => { reviewSection = 'part1'; renderReviewList(); };
+$('secP2Btn').onclick = () => { reviewSection = 'part2'; renderReviewList(); };
+$('secListenBtn').onclick = () => { reviewSection = 'listening'; renderReviewList(); };
+$('donateDevBtn').onclick = () => {
+  const params = new URLSearchParams({
+    project: 'jlpt-n5-2026',
+    name: 'JLPT N5 Mock 2026',
+    user_name: state.name || ''
+  });
+  $('donateFrame').src = `${DONATION_HUB_URL}/embed?${params.toString()}`;
+  $('donateModal').classList.remove('hide');
+};
+$('closeDonateBtn').onclick = () => $('donateModal').classList.add('hide');
+$('donateModal').onclick = e => {
+  if (e.target === $('donateModal')) $('donateModal').classList.add('hide');
+};
+window.addEventListener('message', e => {
+  if (e.data && e.data.type === 'donation-hub-resize' && e.data.projectId === 'jlpt-n5-2026') {
+    $('donateFrame').style.height = Math.max(520, Number(e.data.height) + 12) + 'px';
+  }
+});
 
 function submitExam(skipSave) {
   clearInterval(state.timerId);
@@ -1899,6 +2053,7 @@ function submitExam(skipSave) {
 
   // Review list
   reviewFilter = 'all';
+  reviewSection = (COMBINED_VG && Array.isArray(COMBINED_VG.vgAnswers)) ? 'part1' : 'listening';
   renderReviewList();
 }
 
