@@ -453,9 +453,12 @@ input, select {
     </div>
   </div>
 
-  <div class="no-print" style="margin:14px 0 18px;display:flex;justify-content:center">
-    <button type="button" id="donateDevBtn" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:12px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(22,163,74,.28);display:inline-flex;align-items:center;gap:8px">
+  <div class="no-print" style="margin:14px 0 18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <button type="button" id="donateDevBtn" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(22,163,74,.28);display:inline-flex;align-items:center;gap:8px">
       <span>💚</span><span>Donate to Dev</span>
+    </button>
+    <button type="button" id="donateBoardBtn" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:1px solid #334155;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.22);display:inline-flex;align-items:center;gap:8px">
+      <span>🏆</span><span>Donation Leaderboard</span>
     </button>
   </div>
 
@@ -484,13 +487,13 @@ input, select {
 </div>
 
 <!-- DONATE MODAL -->
-<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;overflow-y:auto">
-  <div class="modal" style="max-width:680px;width:96%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:16px">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px;position:sticky;top:0;background:#0f172a;z-index:2;padding-bottom:6px">
-      <strong style="color:#fff;font-size:15px">💚 Support the Developer</strong>
+<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:12px">
+  <div class="modal" style="max-width:680px;width:96%;height:88vh;display:flex;flex-direction:column;overflow:hidden;padding:10px;background:#0f172a;border:1px solid #1e293b;border-radius:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px;flex-shrink:0">
+      <strong id="donateModalTitle" style="color:#fff;font-size:15px">💚 Support the Developer</strong>
       <button type="button" class="btn sec" id="closeDonateBtn" style="padding:6px 12px;font-size:12px">Close ✕</button>
     </div>
-    <iframe id="donateFrame" title="Donate to Dev" style="width:100%;height:720px;border:none;border-radius:12px;background:transparent"></iframe>
+    <iframe id="donateFrame" title="Donate to Dev" style="flex:1;width:100%;height:100%;min-height:0;border:none;border-radius:12px;background:transparent"></iframe>
   </div>
 </div>
 
@@ -1956,24 +1959,24 @@ $('filterWrongBtn').onclick = () => { reviewFilter = 'wrong'; renderReviewList()
 $('secP1Btn').onclick = () => { reviewSection = 'part1'; renderReviewList(); };
 $('secP2Btn').onclick = () => { reviewSection = 'part2'; renderReviewList(); };
 $('secListenBtn').onclick = () => { reviewSection = 'listening'; renderReviewList(); };
-$('donateDevBtn').onclick = () => {
+function openDonateModal(tab) {
   const params = new URLSearchParams({
     project: 'jlpt-n5-2026',
     name: 'JLPT N5 Mock 2026',
-    user_name: state.name || ''
+    user_name: state.name || '',
+    tab: tab || 'donate'
   });
+  $('donateModalTitle').textContent =
+    tab === 'leaderboard' ? '🏆 Donation Leaderboard' : '💚 Support the Developer';
   $('donateFrame').src = `${DONATION_HUB_URL}/embed?${params.toString()}`;
   $('donateModal').classList.remove('hide');
-};
+}
+$('donateDevBtn').onclick = () => openDonateModal('donate');
+$('donateBoardBtn').onclick = () => openDonateModal('leaderboard');
 $('closeDonateBtn').onclick = () => $('donateModal').classList.add('hide');
 $('donateModal').onclick = e => {
   if (e.target === $('donateModal')) $('donateModal').classList.add('hide');
 };
-window.addEventListener('message', e => {
-  if (e.data && e.data.type === 'donation-hub-resize' && e.data.projectId === 'jlpt-n5-2026') {
-    $('donateFrame').style.height = Math.max(520, Number(e.data.height)) + 'px';
-  }
-});
 
 function submitExam(skipSave) {
   clearInterval(state.timerId);
