@@ -1971,7 +1971,7 @@ $('donateModal').onclick = e => {
 };
 window.addEventListener('message', e => {
   if (e.data && e.data.type === 'donation-hub-resize' && e.data.projectId === 'jlpt-n5-2026') {
-    $('donateFrame').style.height = Math.max(520, Number(e.data.height) + 12) + 'px';
+    $('donateFrame').style.height = Math.max(520, Number(e.data.height)) + 'px';
   }
 });
 
