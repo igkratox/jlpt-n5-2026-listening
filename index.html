@@ -484,13 +484,13 @@ input, select {
 </div>
 
 <!-- DONATE MODAL -->
-<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px">
-  <div class="modal" style="max-width:680px;width:96%;padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:16px">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px">
+<div class="modal-bg hide no-print" id="donateModal" role="dialog" aria-modal="true" aria-label="Donate to Dev" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;overflow-y:auto">
+  <div class="modal" style="max-width:680px;width:96%;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px;padding:0 6px;position:sticky;top:0;background:#0f172a;z-index:2;padding-bottom:6px">
       <strong style="color:#fff;font-size:15px">💚 Support the Developer</strong>
       <button type="button" class="btn sec" id="closeDonateBtn" style="padding:6px 12px;font-size:12px">Close ✕</button>
     </div>
-    <iframe id="donateFrame" title="Donate to Dev" style="width:100%;height:680px;border:none;border-radius:12px;background:transparent"></iframe>
+    <iframe id="donateFrame" title="Donate to Dev" style="width:100%;height:720px;border:none;border-radius:12px;background:transparent"></iframe>
   </div>
 </div>
 
